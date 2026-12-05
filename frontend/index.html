@@ -1,0 +1,365 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusConnect - Student Portal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- LOGIN PAGE -->
+    <section id="loginPage" class="auth-page">
+
+        <div class="login-card">
+
+            <h1>CampusConnect</h1>
+            <p>Student Management Portal</p>
+
+            <h2>Welcome Back!</h2>
+
+            <form id="loginForm">
+
+                <label>Student ID</label>
+                <input type="text" id="loginId"
+                       placeholder="Enter Student ID" required>
+
+                <label>Password</label>
+                <input type="password" id="loginPassword"
+                       placeholder="Enter Password" required>
+
+                <button type="submit">Login</button>
+
+                <p id="loginError" class="error"></p>
+
+            </form>
+
+            <p>New Student?
+                <a href="#" id="showRegister">Create Account</a>
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- REGISTRATION PAGE -->
+    <section id="registerPage" class="auth-page hidden">
+
+        <div class="register-card">
+
+            <h1>Student Registration</h1>
+            <p>Enter your details to create your account.</p>
+
+            <form id="registerForm">
+
+                <div class="form-grid">
+
+                    <div>
+                        <label>Full Name</label>
+                        <input type="text" id="name" required>
+                    </div>
+
+                    <div>
+                        <label>Email</label>
+                        <input type="email" id="email" required>
+                    </div>
+
+                    <div>
+                        <label>Phone Number</label>
+                        <input type="tel" id="phone"
+                               pattern="[0-9]{10}" maxlength="10" required>
+                    </div>
+
+                    <div>
+                        <label>Date of Birth</label>
+                        <input type="date" id="dob" required>
+                    </div>
+
+                    <div>
+                        <label>Gender</label>
+                        <select id="gender">
+                            <option value="">Select Gender</option>
+                            <option>Male</option>
+                            <option>Female</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label>College Name</label>
+                        <input type="text" id="college" required>
+                    </div>
+
+                    <div>
+                        <label>Department</label>
+                        <select id="department" required>
+                            <option value="">Select Department</option>
+                            <option>CSE</option>
+                            <option>ECE</option>
+                            <option>EEE</option>
+                            <option>Mechanical</option>
+                            <option>Civil</option>
+                            <option>IT</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label>Course</label>
+                        <select id="course" required>
+                            <option value="">Select Course</option>
+                            <option>B.Tech</option>
+                            <option>B.Sc</option>
+                            <option>BCA</option>
+                            <option>M.Tech</option>
+                            <option>MCA</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label>Current Year</label>
+                        <select id="year" required>
+                            <option value="">Select Year</option>
+                            <option>1st Year</option>
+                            <option>2nd Year</option>
+                            <option>3rd Year</option>
+                            <option>4th Year</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label>City</label>
+                        <input type="text" id="city">
+                    </div>
+
+                    <div class="wide">
+                        <label>Create Password</label>
+                        <input type="password" id="regPassword"
+                               minlength="6" required>
+                    </div>
+
+                    <div class="wide marks-entry">
+                        <h3>Academic Marks <small>(optional)</small></h3>
+                        <p class="marks-help">Add each subject and its mark out of 100.</p>
+                        <div id="marksList" class="marks-list"></div>
+                        <button type="button" id="addMarkBtn" class="add-mark-btn">
+                            Add Subject
+                        </button>
+                    </div>
+
+                </div>
+
+                <p id="registerError" class="error"></p>
+
+                <button type="submit">Register Student</button>
+
+            </form>
+
+            <p>Already registered?
+                <a href="#" id="showLogin">Login</a>
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- LOADING SCREEN -->
+    <div id="loading" class="loading hidden">
+        <div class="loader"></div>
+        <h2>CampusConnect</h2>
+        <p>Preparing your dashboard...</p>
+    </div>
+
+
+    <!-- STUDENT DASHBOARD -->
+    <section id="dashboard" class="dashboard hidden">
+
+        <aside class="sidebar">
+
+            <h2>CampusConnect</h2>
+
+            <p class="menu-title">MAIN MENU</p>
+
+            <button class="nav-btn active" data-page="overview">
+                Overview
+            </button>
+
+            <button class="nav-btn" data-page="profile">
+                My Profile
+            </button>
+
+            <button class="nav-btn" data-page="academics">
+                Academics
+            </button>
+
+            <button class="nav-btn" data-page="attendance">
+                Attendance
+            </button>
+
+            <button class="nav-btn" data-page="admission">
+                Admission Details
+            </button>
+
+            <button id="logoutBtn" class="logout">
+                Logout
+            </button>
+
+        </aside>
+
+
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <small>STUDENT WORKSPACE</small>
+                    <h3 id="pageTitle">Overview</h3>
+                </div>
+
+                <div class="user-info">
+                    <span id="topName">Student</span>
+                    <div class="avatar" id="avatar">S</div>
+                </div>
+            </header>
+
+
+            <!-- OVERVIEW -->
+            <section id="overview" class="content-page">
+
+                <div class="welcome">
+                    <h1>Hello, <span id="welcomeName">Student</span>!</h1>
+                    <p>Welcome to your student dashboard.</p>
+                </div>
+
+                <div class="stats">
+
+                    <div class="stat-card">
+                        <h3>Attendance</h3>
+                        <h1 id="attendanceStat">0%</h1>
+                        <p id="attendanceDesc">No records yet</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <h3>Academic Progress</h3>
+                        <h1 id="academicProgressStat">0%</h1>
+                        <p id="academicProgressDesc">No marks added</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <h3>Student Status</h3>
+                        <h1>Active</h1>
+                        <p>Registered student</p>
+                    </div>
+
+                </div>
+
+                <div class="panel">
+                    <h2>Student Information</h2>
+                    <div id="overviewInfo" class="details"></div>
+                </div>
+
+            </section>
+
+
+            <!-- PROFILE -->
+            <section id="profile" class="content-page hidden">
+
+                <div class="panel">
+                    <h2>My Profile</h2>
+
+                    <div id="profileInfo" class="details"></div>
+
+                    <button id="editProfileBtn">Edit Profile</button>
+
+                    <form id="editProfileForm" class="hidden">
+                        <label>Full Name</label>
+                        <input id="editName" required>
+
+                        <label>Email</label>
+                        <input id="editEmail" type="email" required>
+
+                        <label>Phone</label>
+                        <input id="editPhone" type="tel"
+                               pattern="[0-9]{10}" required>
+
+                        <label>City</label>
+                        <input id="editCity">
+
+                        <button type="submit">Save Changes</button>
+                        <button type="button" id="cancelEdit">Cancel</button>
+                    </form>
+
+                </div>
+
+            </section>
+
+
+            <!-- ACADEMICS -->
+            <section id="academics" class="content-page hidden">
+
+                <div class="panel">
+                    <h2>Academic Information</h2>
+                    <div id="academicInfo" class="details"></div>
+                    <h2 class="marks-heading">Subject Marks</h2>
+                    <div id="marksInfo"></div>
+                    <form id="academicMarksForm" class="marks-form">
+                        <div>
+                            <label for="academicSubject">Subject</label>
+                            <input id="academicSubject" type="text" required>
+                        </div>
+                        <div>
+                            <label for="academicScore">Mark (0-100)</label>
+                            <input id="academicScore" type="number" min="0"
+                                   max="100" step="0.01" required>
+                        </div>
+                        <button type="submit">Add Mark</button>
+                    </form>
+                    <p id="academicSummary">Academic progress: 0%</p>
+                </div>
+
+            </section>
+
+
+            <!-- ATTENDANCE -->
+            <section id="attendance" class="content-page hidden">
+
+                <div class="panel">
+                    <h2>Attendance Overview</h2>
+
+                    <h1 id="attendancePercent" class="attendance-number">0%</h1>
+
+                    <p id="attendanceNote">Overall attendance</p>
+
+                    <div class="progress">
+                        <div id="attendanceProgressBar" style="width: 0%;"></div>
+                    </div>
+
+                    <p id="presentDays">Present: 0 days</p>
+                    <p id="absentDays">Absent: 0 days</p>
+                    <p id="workingDays">Working Days: 0 days</p>
+
+                </div>
+
+            </section>
+
+
+            <!-- ADMISSION -->
+            <section id="admission" class="content-page hidden">
+
+                <div class="panel">
+                    <h2>Admission Details</h2>
+                    <div id="admissionInfo" class="details"></div>
+                </div>
+
+            </section>
+
+        </main>
+
+    </section>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
